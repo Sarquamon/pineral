@@ -1,12 +1,16 @@
+/* Piña Corporation (C)2026 */
 package org.sarquamon.pineral.grocerytracker.entity;
 
 import jakarta.persistence.*;
+import java.time.OffsetDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 
 @Slf4j
 @Entity
@@ -14,6 +18,7 @@ import org.hibernate.type.SqlTypes;
 @Setter
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
 public class Item {
   @Id
   @Column(name = "ITEM_ID", updatable = false, nullable = false)
@@ -36,15 +41,17 @@ public class Item {
   @Column(name = "BARCODE")
   private String barcode;
 
-  @Column(name = "createdAt", updatable = false, nullable = false, insertable = false)
-  private String createdAt;
+  @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
+  private OffsetDateTime createdAt;
 
-  @Column(name = "createdBy", updatable = false, nullable = false, insertable = false)
-  private Integer createdBy;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "CREATED_BY")
+  private HouseholdMember createdBy;
 
-  @Column(name = "updatedAt", updatable = false, nullable = false, insertable = false)
-  private String updatedAt;
+  @Column(name = "UPDATED_AT", updatable = false, nullable = false, insertable = false)
+  private OffsetDateTime updatedAt;
 
-  @Column(name = "updatedBy", updatable = false, nullable = false, insertable = false)
-  private Integer updatedBy;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "UPDATED_BY")
+  private HouseholdMember updatedBy;
 }

@@ -1,6 +1,6 @@
+/* Piña Corporation (C)2026 */
 package org.sarquamon.pineral.grocerytracker.controller;
 
-import jakarta.websocket.server.PathParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -8,14 +8,10 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/api/v1/grocerytracker/item")
-public class GroceryTrackeritemController {
+public class GroceryTrackerItemController {
 
   @Autowired
-  public GroceryTrackeritemController(
-
-  ) {
-
-  }
+  public GroceryTrackerItemController() {}
 
   @PostMapping
   public void createItem() {
@@ -27,18 +23,15 @@ public class GroceryTrackeritemController {
   public String getItem(
       @RequestParam("barcode") String barcode,
       @RequestParam("store") String store,
-      @RequestParam("storeSku") String storeSku
-  ) {
-    if(
-        barcode == null || barcode.isBlank() &&
-        store == null || store.isBlank() &&
-        storeSku == null || storeSku.isBlank()
-    ) {
+      @RequestParam("storeSku") String storeSku) {
+    if (barcode == null
+        || barcode.isBlank() && store == null
+        || store.isBlank() && storeSku == null
+        || storeSku.isBlank()) {
       return "no information";
     }
 
     log.info("getting item {} from store {}", storeSku, store);
     return "getting item: " + storeSku + " from store:" + store;
   }
-
 }

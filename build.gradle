@@ -2,6 +2,7 @@ plugins {
   id 'java'
   id 'org.springframework.boot' version '4.1.1'
   id 'io.spring.dependency-management' version '1.1.7'
+  id 'com.diffplug.spotless' version '8.6.0'
 }
 
 group = 'org.sarquamon'
@@ -20,17 +21,19 @@ repositories {
 
 dependencies {
   implementation 'org.springframework.boot:spring-boot-h2console'
-  implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-  implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+//  implementation 'org.springframework.boot:spring-boot-starter-jdbc'
   implementation 'org.springframework.boot:spring-boot-starter-restclient'
 //  implementation 'org.springframework.boot:spring-boot-starter-security'
   implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+  implementation 'org.springframework.boot:spring-boot-starter-validation'
   compileOnly 'org.projectlombok:lombok'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
   runtimeOnly 'com.h2database:h2'
   runtimeOnly 'org.postgresql:postgresql'
   annotationProcessor 'org.projectlombok:lombok'
+
+
   testImplementation 'org.springframework.boot:spring-boot-starter-data-jdbc-test'
   testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
   testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
@@ -40,6 +43,39 @@ dependencies {
   testCompileOnly 'org.projectlombok:lombok'
   testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
   testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+spotless {
+  format 'misc', {
+    // define the files to apply `misc` to
+    target '*.gradle', '.gitattributes', '.gitignore', '*.md'
+    targetExclude 'setting.gradle'
+
+    // define the steps to apply to those files
+    trimTrailingWhitespace()
+    leadingTabsToSpaces(2) // or leadingTabsToSpaces. Takes an integer argument if you don't like 4
+    endWithNewline()
+  }
+  java {
+    // don't need to set target, it is inferred from java
+    // apply a specific flavor of google-java-format
+    googleJavaFormat('1.20.0').reflowLongStrings()
+
+    importOrder()
+    removeUnusedImports()
+    trimTrailingWhitespace()
+    leadingTabsToSpaces(2) // or leadingTabsToSpaces. Takes an integer argument if you don't like 4
+    endWithNewline()
+
+    formatAnnotations()
+
+    licenseHeader(
+      '''/* Piña Corporation (C)$YEAR */ '''
+        .stripIndent()
+        .stripLeading()
+        .stripTrailing()
+    )
+  }
 }
 
 tasks.named('test') {
