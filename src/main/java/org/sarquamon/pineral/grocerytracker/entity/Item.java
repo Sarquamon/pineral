@@ -1,4 +1,4 @@
-/* Piña Corporation (C)2026 */
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.grocerytracker.entity;
 
 import jakarta.persistence.*;
@@ -7,12 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 
-@Slf4j
 @Entity
 @Table(name = "ITEM")
 @Setter
@@ -20,10 +16,10 @@ import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Item {
+
   @Id
-  @Column(name = "ITEM_ID", updatable = false, nullable = false)
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @JdbcTypeCode(SqlTypes.INTEGER)
+  @Column(name = "ITEM_ID")
   private Integer itemId;
 
   @Column(name = "ITEM_NAME", nullable = false)
@@ -48,7 +44,7 @@ public class Item {
   @JoinColumn(name = "CREATED_BY")
   private HouseholdMember createdBy;
 
-  @Column(name = "UPDATED_AT", updatable = false, nullable = false, insertable = false)
+  @Column(name = "UPDATED_AT", nullable = false, insertable = false)
   private OffsetDateTime updatedAt;
 
   @ManyToOne(fetch = FetchType.LAZY)

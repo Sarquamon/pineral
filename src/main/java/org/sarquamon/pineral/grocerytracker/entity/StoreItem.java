@@ -1,4 +1,4 @@
-/* Piña Corporation (C)2026 */
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.grocerytracker.entity;
 
 import jakarta.persistence.*;
@@ -7,14 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 
-@Slf4j
-@Setter
-@Getter
 @Entity
 @Table(
     name = "STORE_ITEM",
@@ -23,13 +17,15 @@ import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
           name = "UQ_STORE_ITEM",
           columnNames = {"STORE_ID", "ITEM_ID"})
     })
+@Setter
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
 public class StoreItem {
+
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @JdbcTypeCode(SqlTypes.INTEGER)
-  @Column(name = "STORE_ITEM_ID", updatable = false, nullable = false, insertable = false)
+  @Column(name = "STORE_ITEM_ID")
   private Integer storeItemId;
 
   @ManyToOne(fetch = FetchType.LAZY)
@@ -40,7 +36,7 @@ public class StoreItem {
   @JoinColumn(name = "ITEM_ID", nullable = false)
   private Item item;
 
-  @Column(name = "STORE_SKU", updatable = false, nullable = false)
+  @Column(name = "STORE_SKU")
   private String storeSku;
 
   @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
@@ -50,7 +46,7 @@ public class StoreItem {
   @JoinColumn(name = "CREATED_BY")
   private HouseholdMember createdBy;
 
-  @Column(name = "UPDATED_AT", updatable = false, nullable = false, insertable = false)
+  @Column(name = "UPDATED_AT", nullable = false, insertable = false)
   private OffsetDateTime updatedAt;
 
   @ManyToOne(fetch = FetchType.LAZY)

@@ -1,4 +1,4 @@
-/* Piña Corporation (C)2026 */
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.shared.household.entity;
 
 import jakarta.persistence.*;
@@ -7,11 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
-@Slf4j
 @Entity
 @Table(name = "HOUSEHOLD_MEMBER")
 @Setter
@@ -19,27 +15,27 @@ import org.hibernate.type.SqlTypes;
 @AllArgsConstructor
 @NoArgsConstructor
 public class HouseholdMember {
+
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @JdbcTypeCode(SqlTypes.INTEGER)
-  @Column(name = "MEMBER_ID", updatable = false, nullable = false, insertable = false)
+  @Column(name = "MEMBER_ID")
   private Integer memberId;
 
-  @Column(name = "MEMBER_NAME")
+  @Column(name = "MEMBER_NAME", nullable = false, length = 100)
   private String memberName;
 
-  @Column(name = "MEMBER_SURNAME")
+  @Column(name = "MEMBER_SURNAME", nullable = false, length = 100)
   private String memberSurname;
 
-  @Column(name = "MEMBER_PWD")
+  @Column(name = "MEMBER_PWD", nullable = false, length = 255)
   private String memberPwd;
 
-  @Column(name = "IS_ACTIVE")
+  @Column(name = "IS_ACTIVE", nullable = false)
   private Boolean isActive;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "ROLE_ID", nullable = false)
-  private HouseholdRole householdRoleId;
+  @JoinColumn(name = "ROLE_ID")
+  private HouseholdRole role;
 
   @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
   private OffsetDateTime createdAt;
@@ -48,7 +44,7 @@ public class HouseholdMember {
   @JoinColumn(name = "CREATED_BY")
   private HouseholdMember createdBy;
 
-  @Column(name = "UPDATED_AT", updatable = false, nullable = false, insertable = false)
+  @Column(name = "UPDATED_AT", nullable = false, insertable = false)
   private OffsetDateTime updatedAt;
 
   @ManyToOne(fetch = FetchType.LAZY)

@@ -70,7 +70,7 @@ spotless {
     formatAnnotations()
 
     licenseHeader(
-      '''/* Piña Corporation (C)$YEAR */ '''
+      '''/* Piña Industries (C) $YEAR */ '''
         .stripIndent()
         .stripLeading()
         .stripTrailing()

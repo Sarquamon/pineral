@@ -1,4 +1,4 @@
-/* Piña Corporation (C)2026 */
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral;
 
 import org.junit.jupiter.api.Test;

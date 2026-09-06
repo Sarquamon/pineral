@@ -1,5 +1,5 @@
-/* Piña Corporation (C)2026 */
-package org.sarquamon.pineral.grocerytracker.request;
+/* Piña Industries (C) 2026 */
+package org.sarquamon.pineral.grocerytracker.request.store;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;

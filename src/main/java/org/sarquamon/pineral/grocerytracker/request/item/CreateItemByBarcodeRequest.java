@@ -1,5 +1,5 @@
-/* Piña Corporation (C)2026 */
-package org.sarquamon.pineral.grocerytracker.request;
+/* Piña Industries (C) 2026 */
+package org.sarquamon.pineral.grocerytracker.request.item;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -11,7 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 @Setter
 @Getter
 @AllArgsConstructor
-public class CreateStoreItemRequest {
+public class CreateItemByBarcodeRequest {
 
   @NotBlank(message = "Item barcode is required") private String barcode;
 
