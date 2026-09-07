@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sarquamon.pineral.grocerytracker.constant.StoreChannel;
 import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 
 @Entity
@@ -22,14 +23,22 @@ public class Store {
   @Column(name = "STORE_ID")
   private Integer storeId;
 
-  @Column(name = "STORE_NAME", nullable = false)
-  private String storeName;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "BRAND_ID")
+  private StoreBrand storeBrand;
 
-  @Column(name = "STORE_ADDRESS")
-  private String storeAddress;
+  @Column(name = "STORE_LABEL", nullable = false)
+  private String storeLabel;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "ADDRESS_ID")
+  private StoreAddress storeAddress;
 
   @Column(name = "CHANNEL", nullable = false)
-  private String channel;
+  private StoreChannel channel;
+
+  @Column(name = "IS_ACTIVE", nullable = false)
+  private Boolean isActive;
 
   @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
   private OffsetDateTime createdAt;
