@@ -11,43 +11,43 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.sarquamon.pineral.shared.household.entity.HouseholdMember;
 
-@Entity
-@Table(name = "STORE_ITEM_PRICE")
+// @Entity
+// @Table(name = "STORE_ITEM_PRICE")
 @Setter
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
 public class StoreItemPrice {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "PRICE_ID")
+  //  @Id
+  //  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  //  @Column(name = "PRICE_ID")
   private Integer priceId;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "STORE_ITEM_ID", nullable = false)
+  //  @ManyToOne(fetch = FetchType.LAZY)
+  //  @JoinColumn(name = "STORE_ITEM_ID", nullable = false)
   private StoreItem storeItem;
 
-  @Column(name = "REGULAR_PRICE", nullable = false)
+  //  @Column(name = "REGULAR_PRICE", nullable = false)
   private BigDecimal regularPrice;
 
-  @Column(name = "EFFECTIVE_FROM", nullable = false)
+  //  @Column(name = "EFFECTIVE_FROM", nullable = false)
   private LocalDate effectiveFrom;
 
-  @Column(name = "EFFECTIVE_TO")
+  //  @Column(name = "EFFECTIVE_TO")
   private LocalDate effectiveTo;
 
-  @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
+  //  @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)
   private OffsetDateTime createdAt;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "CREATED_BY")
+  //  @ManyToOne(fetch = FetchType.LAZY)
+  //  @JoinColumn(name = "CREATED_BY")
   private HouseholdMember createdBy;
 
-  @Column(name = "UPDATED_AT", nullable = false, insertable = false)
+  //  @Column(name = "UPDATED_AT", nullable = false, insertable = false)
   private OffsetDateTime updatedAt;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "UPDATED_BY")
+  //  @ManyToOne(fetch = FetchType.LAZY)
+  //  @JoinColumn(name = "UPDATED_BY")
   private HouseholdMember updatedBy;
 }

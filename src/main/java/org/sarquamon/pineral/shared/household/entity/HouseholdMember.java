@@ -8,8 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity
-@Table(name = "HOUSEHOLD_MEMBER")
+// @Entity
+// @Table(name = "HOUSEHOLD_MEMBER")
 @Setter
 @Getter
 @AllArgsConstructor

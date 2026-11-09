@@ -3,6 +3,7 @@ package org.sarquamon.pineral.grocerytracker.controller;
 
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.coyote.BadRequestException;
 import org.sarquamon.pineral.grocerytracker.request.store.CreateStoreRequest;
 import org.sarquamon.pineral.grocerytracker.service.StoreService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +26,8 @@ public class GroceryTrackerStoreController {
   }
 
   @PostMapping
-  public ResponseEntity<?> createStore(@Valid @RequestBody CreateStoreRequest createStoreRequest) {
+  public ResponseEntity<?> createStore(@Valid @RequestBody CreateStoreRequest createStoreRequest)
+      throws BadRequestException {
     return storeService.createStore(createStoreRequest);
   }
 }

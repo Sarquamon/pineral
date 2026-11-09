@@ -1,17 +1,16 @@
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.shared.exception;
-
-import lombok.extern.slf4j.Slf4j;
-import org.sarquamon.pineral.shared.response.error.ErrorResponse;
-import org.springframework.data.core.PropertyReferenceException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
+import org.sarquamon.pineral.shared.response.error.ErrorResponse;
+import org.springframework.data.core.PropertyReferenceException;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @Slf4j
 @RestControllerAdvice
@@ -32,10 +31,9 @@ public class GlobalExceptionHandler {
   public ResponseEntity<ErrorResponse> handleAppException(AppException ex) {
     ErrorCode code = ex.getErrorCode();
 
-    ErrorResponse response = new ErrorResponse(
-        code.name(),
-        ex.getMessage() != null ? ex.getMessage() : code.getDefaultMessage()
-    );
+    ErrorResponse response =
+        new ErrorResponse(
+            code.name(), ex.getMessage() != null ? ex.getMessage() : code.getDefaultMessage());
 
     return ResponseEntity.status(code.getHttpStatus()).body(response);
   }

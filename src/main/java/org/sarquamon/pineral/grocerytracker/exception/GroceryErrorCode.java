@@ -1,10 +1,10 @@
+/* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.grocerytracker.exception;
 
 import org.sarquamon.pineral.shared.exception.ErrorCode;
 import org.springframework.http.HttpStatus;
 
 public enum GroceryErrorCode implements ErrorCode {
-
   STORE_ALREADY_EXISTS(HttpStatus.CONFLICT, "Store already exists");
   // add more as needed
 

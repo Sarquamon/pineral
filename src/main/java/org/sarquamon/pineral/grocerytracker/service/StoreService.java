@@ -2,31 +2,26 @@
 package org.sarquamon.pineral.grocerytracker.service;
 
 import jakarta.transaction.Transactional;
-import java.net.URI;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.coyote.BadRequestException;
 import org.sarquamon.pineral.grocerytracker.constant.StoreChannel;
-import org.sarquamon.pineral.grocerytracker.entity.Store;
-import org.sarquamon.pineral.grocerytracker.repository.StoreRepository;
 import org.sarquamon.pineral.grocerytracker.request.store.CreateStoreRequest;
-import org.sarquamon.pineral.grocerytracker.response.store.CreateStoreResponse;
 import org.sarquamon.pineral.grocerytracker.service.mappers.StoreMappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @Slf4j
 @Service
 public class StoreService {
 
-  private final StoreRepository storeRepository;
+  //  private final StoreRepository storeRepository;
   private final StoreMappers storeMappers;
 
   @Autowired
-  public StoreService(StoreRepository storeRepository, StoreMappers storeMappers) {
-    this.storeRepository = storeRepository;
+  public StoreService(/*StoreRepository storeRepository,*/ StoreMappers storeMappers) {
+    //    this.storeRepository = storeRepository;
     this.storeMappers = storeMappers;
   }
 
@@ -40,36 +35,43 @@ public class StoreService {
   }
 
   @Transactional
-  public ResponseEntity<?> createStore(CreateStoreRequest createStoreRequest) {
+  public ResponseEntity<?> createStore(CreateStoreRequest createStoreRequest)
+      throws BadRequestException {
 
-    if (!storeAddressIsValid(createStoreRequest)) {
-      throw new BadRequestException(
-          "Store address is required for "
-              + StoreChannel.IN_STORE
-              + " and "
-              + StoreChannel.BOTH
-              + " channels");
-    }
+    log.info(createStoreRequest.toString());
+
+    //    if (!storeAddressIsValid(createStoreRequest)) {
+    //      throw new BadRequestException(
+    //          "Store address is required for "
+    //              + StoreChannel.IN_STORE
+    //              + " and "
+    //              + StoreChannel.BOTH
+    //              + " channels");
+    //    }
 
     try {
-      Store savedStore = storeRepository.save(storeMappers.mapToStoreEntity(createStoreRequest));
+      //      Store savedStore =
+      // storeRepository.save(storeMappers.mapToStoreEntity(createStoreRequest));
 
-      CreateStoreResponse createStoreResponse = storeMappers.mapToCreateStoreResponse(savedStore);
+      //      CreateStoreResponse createStoreResponse =
+      // storeMappers.mapToCreateStoreResponse(savedStore);
+      //
+      //      URI location =
+      //          ServletUriComponentsBuilder.fromCurrentRequest()
+      //              .path("/{id}")
+      //              .buildAndExpand(savedStore.getStoreId())
+      //              .toUri();
 
-      URI location =
-          ServletUriComponentsBuilder.fromCurrentRequest()
-              .path("/{id}")
-              .buildAndExpand(savedStore.getStoreId())
-              .toUri();
+      //      return ResponseEntity.created(location).body(createStoreResponse);
 
-      return ResponseEntity.created(location).body(createStoreResponse);
+      return ResponseEntity.ok().build();
 
     } catch (DataIntegrityViolationException ex) {
-//      TODO: update this into a conflict exception
+      //      TODO: update this into a conflict exception
       String message = "Store already exists for the specified brand and address";
       log.error(message);
       throw new BadRequestException(message);
-//      throw new ConflictException(message);
+      //      throw new ConflictException(message);
     }
   }
 }

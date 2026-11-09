@@ -26,4 +26,19 @@ public class CreateStoreRequest {
   // this field can be null since we allow for online stores too which do not have a physical
   // location
   private StoreAddress storeAddress;
+
+  @Override
+  public String toString() {
+    return "CreateStoreRequest{"
+        + "storeBrand="
+        + storeBrand
+        + ", branchLabel='"
+        + branchLabel
+        + '\''
+        + ", channel="
+        + channel
+        + ", storeAddress="
+        + storeAddress
+        + '}';
+  }
 }

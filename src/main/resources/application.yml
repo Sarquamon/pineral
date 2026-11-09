@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: pineral
+  main:
+    lazy-initialization: true
+  profiles:
+    active: ${SPRING_PROFILE}

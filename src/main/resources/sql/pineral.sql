@@ -7,10 +7,12 @@
 -- HOUSEHOLD_ROLE
 -- ---------------------------------------------------------------------
 CREATE TABLE HOUSEHOLD_ROLE (
-                                ROLE_ID INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-                                ROLE_NAME VARCHAR(50) NOT NULL
+  HOUSEHOLD_ROLE_ID INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  HOUSEHOLD_ROLE_NAME VARCHAR(50) NOT NULL
 );
 
+SELECT * FROM HOUSEHOLD_ROLE;
+TRUNCATE HOUSEHOLD_ROLE;
 -- ---------------------------------------------------------------------
 -- HOUSEHOLD_MEMBER
 -- ---------------------------------------------------------------------
@@ -20,7 +22,7 @@ CREATE TABLE HOUSEHOLD_MEMBER (
                                   MEMBER_SURNAME VARCHAR(100) NOT NULL,
                                   MEMBER_PWD VARCHAR(255) NOT NULL,
                                   IS_ACTIVE BOOLEAN NOT NULL DEFAULT TRUE,
-                                  ROLE_ID INTEGER REFERENCES HOUSEHOLD_ROLE (ROLE_ID),
+                                  HOUSEHOLD_ROLE_ID INTEGER REFERENCES HOUSEHOLD_ROLE (HOUSEHOLD_ROLE_ID),
 
                                   CREATED_AT TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                                   CREATED_BY INTEGER REFERENCES HOUSEHOLD_MEMBER (MEMBER_ID),
