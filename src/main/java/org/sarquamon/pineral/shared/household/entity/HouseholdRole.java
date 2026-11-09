@@ -19,7 +19,6 @@ public class HouseholdRole {
   @Column(name = "HOUSEHOLD_ROLE_NAME", nullable = false, length = 50)
   private String householdRoleName;
 
-
   public HouseholdRole(String householdRoleName) {
     this.householdRoleName = householdRoleName;
   }

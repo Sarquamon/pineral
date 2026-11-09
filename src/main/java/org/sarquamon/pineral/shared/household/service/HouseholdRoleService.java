@@ -2,6 +2,10 @@
 package org.sarquamon.pineral.shared.household.service;
 
 import jakarta.transaction.Transactional;
+import java.net.URI;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.sarquamon.pineral.shared.household.entity.HouseholdRole;
 import org.sarquamon.pineral.shared.household.exception.conflictexception.HouseholdRoleNameAlreadyExistsException;
@@ -21,11 +25,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -51,9 +50,8 @@ public class HouseholdRoleService {
 
   @Transactional
   public ResponseEntity<?> createHouseholdRole(String roleName) {
-    if(getHouseholdRole(roleName).getStatusCode().is2xxSuccessful()) {
-      return ResponseEntity
-          .status(HttpStatus.CONFLICT)
+    if (getHouseholdRole(roleName).getStatusCode().is2xxSuccessful()) {
+      return ResponseEntity.status(HttpStatus.CONFLICT)
           .body(Map.of("message", "Role already exists"));
     }
 
@@ -62,8 +60,7 @@ public class HouseholdRoleService {
     HouseholdRole savedHouseholdRole = householdRoleRepository.save(householdRole);
 
     CreateHouseholdRoleResponse createHouseholdRoleResponse =
-        CreateHouseholdRoleResponse
-            .builder()
+        CreateHouseholdRoleResponse.builder()
             .householdRoleId(savedHouseholdRole.getHouseholdRoleId())
             .householdRoleName(savedHouseholdRole.getHouseholdRoleName())
             .build();
@@ -74,58 +71,62 @@ public class HouseholdRoleService {
             .buildAndExpand(savedHouseholdRole.getHouseholdRoleId())
             .toUri();
 
-    return ResponseEntity
-        .created(location).body(createHouseholdRoleResponse);
+    return ResponseEntity.created(location).body(createHouseholdRoleResponse);
   }
 
   public ResponseEntity<?> getHouseholdRole(String householdRoleName) {
     log.info("Getting roleName: {}", householdRoleName);
 
-    Optional<HouseholdRole> fetchedHouseholdRole = householdRoleRepository.findFirstHouseholdRoleByHouseholdRoleName(householdRoleName);
+    Optional<HouseholdRole> fetchedHouseholdRole =
+        householdRoleRepository.findFirstHouseholdRoleByHouseholdRoleName(householdRoleName);
 
-    if(fetchedHouseholdRole.isEmpty()) {
+    if (fetchedHouseholdRole.isEmpty()) {
       return ResponseEntity.notFound().build();
     }
 
-    GetHouseholdRoleResponse mappedHouseholdRole = mapToGetHouseholdRoleResponse(fetchedHouseholdRole.get());
+    GetHouseholdRoleResponse mappedHouseholdRole =
+        mapToGetHouseholdRoleResponse(fetchedHouseholdRole.get());
 
     return ResponseEntity.ok().body(mappedHouseholdRole);
   }
 
-  public ResponseEntity<Page<GetHouseholdRoleResponse>> getAllHouseholdRoles(GetAllHouseholdRoleRequest request) {
+  public ResponseEntity<Page<GetHouseholdRoleResponse>> getAllHouseholdRoles(
+      GetAllHouseholdRoleRequest request) {
     log.info("Getting all roleNames");
 
-    Direction direction =
-        Sort.Direction.fromString(request.getSortDirection().toUpperCase());
+    Direction direction = Sort.Direction.fromString(request.getSortDirection().toUpperCase());
 
     Sort sort = Sort.by(direction, request.getSortBy());
 
     Pageable pageable =
-        PageRequest.of(
-            request.getPage(),
-            Math.max(request.getNumberOfElementsPerPage(), 5),
-            sort);
+        PageRequest.of(request.getPage(), Math.max(request.getNumberOfElementsPerPage(), 5), sort);
 
     Page<HouseholdRole> householdRolePage = householdRoleRepository.findAll(pageable);
 
-    Page<GetHouseholdRoleResponse> responsePage = householdRolePage.map(this::mapToGetHouseholdRoleResponse);
+    Page<GetHouseholdRoleResponse> responsePage =
+        householdRolePage.map(this::mapToGetHouseholdRoleResponse);
 
     return ResponseEntity.ok(responsePage);
   }
 
   @Transactional
-  public ResponseEntity<?> changeHouseholdRole(Integer householdRoleId, UpdateHouseholdRoleRequest request) {
-    log.info("Updating householdRoleId: {} to: {}", householdRoleId, request.getNewHouseholdRoleName());
+  public ResponseEntity<?> changeHouseholdRole(
+      Integer householdRoleId, UpdateHouseholdRoleRequest request) {
+    log.info(
+        "Updating householdRoleId: {} to: {}", householdRoleId, request.getNewHouseholdRoleName());
     if (householdRoleId == null) {
       return ResponseEntity.badRequest().build();
     }
 
     HouseholdRole householdRole =
-        householdRoleRepository.findById(householdRoleId).orElseThrow(() -> new HouseholdRoleNameNotFoundException(householdRoleId.toString()));
+        householdRoleRepository
+            .findById(householdRoleId)
+            .orElseThrow(() -> new HouseholdRoleNameNotFoundException(householdRoleId.toString()));
 
     boolean hasChanges = false;
 
-    if (request.getNewHouseholdRoleName() != null && !request.getNewHouseholdRoleName().equals(householdRole.getHouseholdRoleName())) {
+    if (request.getNewHouseholdRoleName() != null
+        && !request.getNewHouseholdRoleName().equals(householdRole.getHouseholdRoleName())) {
       if (getHouseholdRole(request.getNewHouseholdRoleName()).getStatusCode().is2xxSuccessful()) {
         throw new HouseholdRoleNameAlreadyExistsException(request.getNewHouseholdRoleName());
       }
@@ -142,7 +143,7 @@ public class HouseholdRoleService {
     return ResponseEntity.ok(mapToGetHouseholdRoleResponse(updatedUser));
   }
 
-//  TODO: Implement these last 2 endpoints. Have to check for db table for "isActive"
+  //  TODO: Implement these last 2 endpoints. Have to check for db table for "isActive"
 
   @Transactional
   public ResponseEntity<?> logicDeleteHouseholdRole(String roleName) {

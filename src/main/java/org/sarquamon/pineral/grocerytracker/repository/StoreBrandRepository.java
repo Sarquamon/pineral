@@ -1,12 +1,8 @@
 /* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.grocerytracker.repository;
 
-import org.sarquamon.pineral.grocerytracker.entity.StoreBrand;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
-//@Repository
-public interface StoreBrandRepository {// extends JpaRepository<StoreBrand, Integer> {
+// @Repository
+public interface StoreBrandRepository { // extends JpaRepository<StoreBrand, Integer> {
 
   //  Optional<StoreBrand> findStoreBrandByStoreBrandId(Integer storeId);
   //

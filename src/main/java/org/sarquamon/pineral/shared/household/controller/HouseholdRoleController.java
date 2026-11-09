@@ -2,7 +2,6 @@
 package org.sarquamon.pineral.shared.household.controller;
 
 import jakarta.validation.Valid;
-import lombok.extern.slf4j.Slf4j;
 import org.sarquamon.pineral.shared.household.request.householdrole.CreateHouseholdRoleRequest;
 import org.sarquamon.pineral.shared.household.request.householdrole.GetAllHouseholdRoleRequest;
 import org.sarquamon.pineral.shared.household.request.householdrole.UpdateHouseholdRoleRequest;
@@ -11,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@Slf4j
 @RestController
 @RequestMapping("/api/v1/household/role")
 public class HouseholdRoleController {
@@ -25,8 +23,7 @@ public class HouseholdRoleController {
 
   @PostMapping
   public ResponseEntity<?> createHouseholdRole(
-      @RequestBody @Valid CreateHouseholdRoleRequest householdRoleRequest
-  ) {
+      @RequestBody @Valid CreateHouseholdRoleRequest householdRoleRequest) {
     return householdRoleService.createHouseholdRole(householdRoleRequest.getHouseholdRoleName());
   }
 
@@ -36,13 +33,15 @@ public class HouseholdRoleController {
   }
 
   @GetMapping("/allRoles")
-  public ResponseEntity<?> getHouseholdRole(@Valid GetAllHouseholdRoleRequest getAllHouseholdRoleRequest) {
+  public ResponseEntity<?> getHouseholdRole(
+      @Valid GetAllHouseholdRoleRequest getAllHouseholdRoleRequest) {
     return householdRoleService.getAllHouseholdRoles(getAllHouseholdRoleRequest);
   }
 
   @PatchMapping("/{householdRoleId}")
   public ResponseEntity<?> updateHouseholdRole(
-      @PathVariable Integer householdRoleId, @Valid @RequestBody UpdateHouseholdRoleRequest request) {
+      @PathVariable Integer householdRoleId,
+      @Valid @RequestBody UpdateHouseholdRoleRequest request) {
     return householdRoleService.changeHouseholdRole(householdRoleId, request);
   }
 
@@ -53,8 +52,7 @@ public class HouseholdRoleController {
 
   @DeleteMapping("/vanish/{householdRoleId}/{confirmation}")
   public ResponseEntity<?> vanishHouseholdRole(
-      @PathVariable Integer householdRoleId, @PathVariable String confirmation
-  ) {
+      @PathVariable Integer householdRoleId, @PathVariable String confirmation) {
     return householdRoleService.vanishHouseholdRole(householdRoleId, confirmation);
   }
 }
