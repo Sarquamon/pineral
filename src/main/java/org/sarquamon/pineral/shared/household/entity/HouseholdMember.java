@@ -8,8 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-// @Entity
-// @Table(name = "HOUSEHOLD_MEMBER")
+@Entity
+@Table(name = "HOUSEHOLD_MEMBER")
 @Setter
 @Getter
 @AllArgsConstructor
@@ -21,6 +21,9 @@ public class HouseholdMember {
   @Column(name = "MEMBER_ID")
   private Integer memberId;
 
+  @Column(name = "MEMBER_USERNAME", nullable = false, length = 100)
+  private String memberUsername;
+
   @Column(name = "MEMBER_NAME", nullable = false, length = 100)
   private String memberName;
 
@@ -30,11 +33,11 @@ public class HouseholdMember {
   @Column(name = "MEMBER_PWD", nullable = false, length = 255)
   private String memberPwd;
 
-  @Column(name = "IS_ACTIVE", nullable = false)
-  private Boolean isActive;
+  @Column(name = "IS_ACTIVE", nullable = false, insertable = false)
+  private Boolean isActive = true;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "ROLE_ID")
+  @JoinColumn(name = "HOUSEHOLD_ROLE_ID")
   private HouseholdRole role;
 
   @Column(name = "CREATED_AT", updatable = false, nullable = false, insertable = false)

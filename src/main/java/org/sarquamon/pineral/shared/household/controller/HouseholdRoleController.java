@@ -33,7 +33,7 @@ public class HouseholdRoleController {
   }
 
   @GetMapping("/allRoles")
-  public ResponseEntity<?> getHouseholdRole(
+  public ResponseEntity<?> getAllHouseholdRole(
       @Valid GetAllHouseholdRoleRequest getAllHouseholdRoleRequest) {
     return householdRoleService.getAllHouseholdRoles(getAllHouseholdRoleRequest);
   }

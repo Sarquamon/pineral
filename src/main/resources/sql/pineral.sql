@@ -12,12 +12,13 @@ CREATE TABLE HOUSEHOLD_ROLE (
 );
 
 SELECT * FROM HOUSEHOLD_ROLE;
-TRUNCATE HOUSEHOLD_ROLE;
+TRUNCATE TABLE HOUSEHOLD_ROLE RESTART IDENTITY CASCADE;
 -- ---------------------------------------------------------------------
 -- HOUSEHOLD_MEMBER
 -- ---------------------------------------------------------------------
 CREATE TABLE HOUSEHOLD_MEMBER (
                                   MEMBER_ID INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                                  MEMBER_USERNAME VARCHAR(100) UNIQUE NOT NULL,
                                   MEMBER_NAME VARCHAR(100) NOT NULL,
                                   MEMBER_SURNAME VARCHAR(100) NOT NULL,
                                   MEMBER_PWD VARCHAR(255) NOT NULL,
