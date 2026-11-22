@@ -8,6 +8,7 @@ import org.sarquamon.pineral.grocerytracker.entity.StoreBrand;
 import org.sarquamon.pineral.grocerytracker.repository.StoreBrandRepository;
 import org.sarquamon.pineral.grocerytracker.request.storebrand.CreateStoreBrandRequest;
 import org.sarquamon.pineral.grocerytracker.request.storebrand.GetAllStoreBrandRequest;
+import org.sarquamon.pineral.grocerytracker.response.storebrand.CreateStoreBrandResponse;
 import org.sarquamon.pineral.grocerytracker.response.storebrand.GetStoreBrandResponse;
 import org.sarquamon.pineral.grocerytracker.service.mappers.StoreBrandMappers;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -48,6 +53,25 @@ public class StoreBrandService {
     return getStoreBrandResponse;
   }
 
+  public CreateStoreBrandResponse mapToCreateStoreBrandResponse(StoreBrand storeBrand) {
+    CreateStoreBrandResponse createStoreBrandResponse = new CreateStoreBrandResponse();
+
+    createStoreBrandResponse.setStoreBrandId(storeBrand.getBrandId());
+    createStoreBrandResponse.setStoreBrandName(storeBrand.getBrandName());
+
+    return createStoreBrandResponse;
+  }
+
+  public StoreBrand mapToStoreBrandEntity(CreateStoreBrandRequest createStoreBrandRequest) {
+    StoreBrand storeBrand = new StoreBrand();
+
+    storeBrand.setBrandName(createStoreBrandRequest.getStoreBrandName());
+
+    return storeBrand;
+  }
+
+
+
   @Transactional
   public ResponseEntity<?> createStoreBrand(CreateStoreBrandRequest createStoreBrandRequest)
       throws BadRequestException {
@@ -55,21 +79,18 @@ public class StoreBrandService {
     log.info(createStoreBrandRequest.toString());
 
     try {
-      //      StoreBrand savedStoreBrand =
-      // storeBrandRepository.save(storeBrandMappers.mapToStoreBrandEntity(createStoreBrandRequest));
+            StoreBrand savedStoreBrand =
+       storeBrandRepository.save(mapToStoreBrandEntity(createStoreBrandRequest));
 
-      //      CreateStoreBrandResponse createStoreBrandResponse =
-      // storeBrandMappers.mapToCreateStoreBrandResponse(savedStoreBrand);
-      //
-      //      URI location =
-      //          ServletUriComponentsBuilder.fromCurrentRequest()
-      //              .path("/{id}")
-      //              .buildAndExpand(savedStoreBrand.getBrandId())
-      //              .toUri();
+            CreateStoreBrandResponse createStoreBrandResponse = mapToCreateStoreBrandResponse(savedStoreBrand);
 
-      //      return ResponseEntity.created(location).body(createStoreResponse);
+            URI location =
+                ServletUriComponentsBuilder.fromCurrentRequest()
+                    .path("/{brandId}")
+                    .buildAndExpand(savedStoreBrand.getBrandId())
+                    .toUri();
 
-      return ResponseEntity.ok().build();
+            return ResponseEntity.created(location).body(createStoreBrandResponse);
 
     } catch (DataIntegrityViolationException ex) {
       //      TODO: update this into a conflict exception
@@ -78,6 +99,22 @@ public class StoreBrandService {
       throw new BadRequestException(message);
       //      throw new ConflictException(message);
     }
+  }
+
+  public ResponseEntity<GetStoreBrandResponse> getStoreBrand(String storeBrandName) {
+    log.info("Getting storeBrand: {}", storeBrandName);
+
+    Optional<StoreBrand> fetchedStoreBrandName =
+        storeBrandRepository.findFirstStoreBrandByStoreBrandName(storeBrandName);
+
+    if (fetchedStoreBrandName.isEmpty()) {
+      return ResponseEntity.notFound().build();
+    }
+
+    GetStoreBrandResponse mappedStoreBrand =
+        mapToGetStoreBrandResponse(fetchedStoreBrandName.get());
+
+    return ResponseEntity.ok().body(mappedStoreBrand);
   }
 
   public ResponseEntity<Page<GetStoreBrandResponse>> getAllStoreBrands(
@@ -101,7 +138,6 @@ public class StoreBrandService {
 
       return ResponseEntity.ok(responsePage);
     } catch (Exception e) {
-      log.error("Error {}", e.getMessage());
       return ResponseEntity.internalServerError().build();
     }
   }

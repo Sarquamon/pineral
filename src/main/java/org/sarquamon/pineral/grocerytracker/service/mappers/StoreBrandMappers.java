@@ -25,20 +25,7 @@ public class StoreBrandMappers {
     return getStoreBrandResponse;
   }
 
-  public CreateStoreBrandResponse mapToCreateStoreResponse(StoreBrand storeBrand) {
-    CreateStoreBrandResponse createStoreBrandResponse = new CreateStoreBrandResponse();
 
-    createStoreBrandResponse.setStoreBrandId(storeBrand.getBrandId());
-    createStoreBrandResponse.setStoreBrandName(storeBrand.getBrandName());
 
-    return createStoreBrandResponse;
-  }
 
-  public StoreBrand mapToStoreEntity(CreateStoreBrandRequest createStoreBrandRequest) {
-    StoreBrand storeBrand = new StoreBrand();
-
-    storeBrand.setBrandName(createStoreBrandRequest.getStoreBrandName());
-
-    return storeBrand;
-  }
 }
