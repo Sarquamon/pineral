@@ -1,7 +1,6 @@
 /* Piña Industries (C) 2026 */
 package org.sarquamon.pineral.shared.household.controller;
 
-import lombok.extern.slf4j.Slf4j;
 import org.sarquamon.pineral.shared.household.request.householdmember.CreateHouseholdMemberRequest;
 import org.sarquamon.pineral.shared.household.request.householdmember.GetAllHouseholdMemberRequest;
 import org.sarquamon.pineral.shared.household.response.householdmember.GetHouseholdMemberResponse;
@@ -11,7 +10,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@Slf4j
 @RestController
 @RequestMapping("/api/v1/household/member")
 public class HouseholdMemberController {
