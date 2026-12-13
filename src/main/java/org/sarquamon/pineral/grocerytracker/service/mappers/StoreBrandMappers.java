@@ -2,8 +2,6 @@
 package org.sarquamon.pineral.grocerytracker.service.mappers;
 
 import org.sarquamon.pineral.grocerytracker.entity.StoreBrand;
-import org.sarquamon.pineral.grocerytracker.request.storebrand.CreateStoreBrandRequest;
-import org.sarquamon.pineral.grocerytracker.response.storebrand.CreateStoreBrandResponse;
 import org.sarquamon.pineral.grocerytracker.response.storebrand.GetStoreBrandResponse;
 import org.springframework.stereotype.Component;
 
@@ -24,8 +22,4 @@ public class StoreBrandMappers {
 
     return getStoreBrandResponse;
   }
-
-
-
-
 }

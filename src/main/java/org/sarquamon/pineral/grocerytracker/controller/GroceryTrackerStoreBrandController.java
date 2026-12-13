@@ -5,7 +5,6 @@ import jakarta.validation.Valid;
 import org.apache.coyote.BadRequestException;
 import org.sarquamon.pineral.grocerytracker.request.storebrand.CreateStoreBrandRequest;
 import org.sarquamon.pineral.grocerytracker.request.storebrand.GetAllStoreBrandRequest;
-import org.sarquamon.pineral.grocerytracker.request.storebrand.GetStoreBrandRequest;
 import org.sarquamon.pineral.grocerytracker.service.StoreBrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

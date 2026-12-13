@@ -2,6 +2,8 @@
 package org.sarquamon.pineral.grocerytracker.service;
 
 import jakarta.transaction.Transactional;
+import java.net.URI;
+import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.coyote.BadRequestException;
 import org.sarquamon.pineral.grocerytracker.entity.StoreBrand;
@@ -20,9 +22,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -70,8 +69,6 @@ public class StoreBrandService {
     return storeBrand;
   }
 
-
-
   @Transactional
   public ResponseEntity<?> createStoreBrand(CreateStoreBrandRequest createStoreBrandRequest)
       throws BadRequestException {
@@ -79,18 +76,19 @@ public class StoreBrandService {
     log.info(createStoreBrandRequest.toString());
 
     try {
-            StoreBrand savedStoreBrand =
-       storeBrandRepository.save(mapToStoreBrandEntity(createStoreBrandRequest));
+      StoreBrand savedStoreBrand =
+          storeBrandRepository.save(mapToStoreBrandEntity(createStoreBrandRequest));
 
-            CreateStoreBrandResponse createStoreBrandResponse = mapToCreateStoreBrandResponse(savedStoreBrand);
+      CreateStoreBrandResponse createStoreBrandResponse =
+          mapToCreateStoreBrandResponse(savedStoreBrand);
 
-            URI location =
-                ServletUriComponentsBuilder.fromCurrentRequest()
-                    .path("/{brandId}")
-                    .buildAndExpand(savedStoreBrand.getBrandId())
-                    .toUri();
+      URI location =
+          ServletUriComponentsBuilder.fromCurrentRequest()
+              .path("/{brandId}")
+              .buildAndExpand(savedStoreBrand.getBrandId())
+              .toUri();
 
-            return ResponseEntity.created(location).body(createStoreBrandResponse);
+      return ResponseEntity.created(location).body(createStoreBrandResponse);
 
     } catch (DataIntegrityViolationException ex) {
       //      TODO: update this into a conflict exception
