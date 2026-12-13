@@ -1,0 +1,10 @@
+services:
+  pineral:
+    build: .
+    image: pineral:latest
+    container_name: pineral
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      - SPRING_PROFILE=dev
