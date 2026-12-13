@@ -1,7 +1,7 @@
 services:
   pineral:
     build: .
-    image: pineral:latest
+    image: localhost/pineral:latest
     container_name: pineral
     restart: unless-stopped
     ports:
