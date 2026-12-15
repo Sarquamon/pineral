@@ -24,9 +24,8 @@ public class GroceryTrackerStoreAddressController {
   }
 
   @PostMapping
-  public ResponseEntity<?> createStoreAddress(
-      @Valid @RequestBody CreateStoreAddressRequest request
-      ) throws BadRequestException {
+  public ResponseEntity<?> createStoreAddress(@Valid @RequestBody CreateStoreAddressRequest request)
+      throws BadRequestException {
     return storeAddressService.createStoreAddress(request);
   }
 
@@ -37,7 +36,8 @@ public class GroceryTrackerStoreAddressController {
   }
 
   @GetMapping("/all")
-  public ResponseEntity<?> getAllStoreAddress(GetAllStoreAddressRequest request) throws BadRequestException {
+  public ResponseEntity<?> getAllStoreAddress(GetAllStoreAddressRequest request)
+      throws BadRequestException {
     return storeAddressService.getAllStoreAddress(request);
   }
 }

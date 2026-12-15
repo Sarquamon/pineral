@@ -10,7 +10,6 @@ import org.sarquamon.pineral.grocerytracker.entity.StoreAddress;
 import org.sarquamon.pineral.grocerytracker.repository.StoreAddressRepository;
 import org.sarquamon.pineral.grocerytracker.request.storeaddress.CreateStoreAddressRequest;
 import org.sarquamon.pineral.grocerytracker.request.storeaddress.GetAllStoreAddressRequest;
-import org.sarquamon.pineral.grocerytracker.request.storebrand.GetAllStoreBrandRequest;
 import org.sarquamon.pineral.grocerytracker.response.storeaddress.CreateStoreAddressResponse;
 import org.sarquamon.pineral.grocerytracker.response.storeaddress.GetStoreAddressResponse;
 import org.sarquamon.pineral.grocerytracker.service.mappers.StoreBrandMappers;

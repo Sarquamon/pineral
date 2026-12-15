@@ -5,13 +5,11 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.coyote.BadRequestException;
 import org.sarquamon.pineral.grocerytracker.request.store.CreateStoreRequest;
+import org.sarquamon.pineral.grocerytracker.request.store.GetAllStoreRequest;
 import org.sarquamon.pineral.grocerytracker.service.StoreService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
@@ -29,5 +27,11 @@ public class GroceryTrackerStoreController {
   public ResponseEntity<?> createStore(@Valid @RequestBody CreateStoreRequest createStoreRequest)
       throws BadRequestException {
     return storeService.createStore(createStoreRequest);
+  }
+
+  @GetMapping("/all")
+  public ResponseEntity<?> getAllStore(GetAllStoreRequest getAllStoreRequest)
+      throws BadRequestException {
+    return storeService.getAllStore(getAllStoreRequest);
   }
 }
